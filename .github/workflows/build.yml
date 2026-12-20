@@ -24,7 +24,11 @@ jobs:
           cache: true
 
       - name: Create Android files
-        run: flutter create . --platforms=android
+        run: flutter create . --platforms=android --project-name tradify
+
+      - name: Allow internet access
+        run: |
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
 
       - name: Get packages
         run: flutter pub get
@@ -38,10 +42,17 @@ jobs:
           fi
 
       - name: Build APK
-        run: flutter build apk --release
+        run: |
+          for i in 1 2 3; do
+            flutter build apk --release && exit 0
+            echo "Attempt $i failed, waiting 90s..."
+            sleep 90
+          done
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: tradify-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          
