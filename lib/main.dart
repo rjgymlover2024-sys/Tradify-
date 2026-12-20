@@ -7,8 +7,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-const supabaseUrl = 'PASTE_SUPABASE_URL_HERE';
-const supabaseKey = 'PASTE_PUBLISHABLE_KEY_HERE';
+const supabaseUrl = 'https://krlkqybkyyeclzmeyvah.supabase.co';
+const supabaseKey = 'sb_publishable_s5UVfiK-nN0dhLNDbXxGig_jiJIH9s3';
 
 const kBg = Color(0xFF0A0F1F);
 const kCard = Color(0xFF141A2E);
